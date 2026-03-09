@@ -1,0 +1,321 @@
+:root {
+  --fg: #f7f8f9;
+  --panel: rgb(11 18 32 / 72%);
+  --panel-border: rgb(173 225 255 / 22%);
+  --accent: #6ee7ff;
+  --accent-strong: #22c7f0;
+  --danger: #ff7b7b;
+  --shadow: 0 24px 70px rgb(2 10 25 / 38%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  color: var(--fg);
+  font-family: "Avenir Next", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+  background: radial-gradient(circle at 20% 20%, #0d1f3f, #050814 70%);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.pomodoro-app {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.background-fallback,
+.background-layer,
+.overlay-gradient {
+  position: absolute;
+  inset: 0;
+}
+
+.background-fallback {
+  background:
+    radial-gradient(circle at 18% 24%, rgb(77 151 255 / 28%), transparent 40%),
+    radial-gradient(circle at 80% 75%, rgb(80 191 255 / 23%), transparent 36%),
+    linear-gradient(145deg, #0b1f3f 0%, #050a17 56%, #040712 100%);
+}
+
+.background-layer {
+  background-position: center;
+  background-size: cover;
+  transition-property: opacity;
+}
+
+.overlay-gradient {
+  background:
+    linear-gradient(130deg, rgb(3 10 22 / 78%) 0%, rgb(8 13 20 / 45%) 45%, rgb(2 6 12 / 76%) 100%),
+    repeating-linear-gradient(
+      125deg,
+      rgb(255 255 255 / 0.02) 0,
+      rgb(255 255 255 / 0.02) 2px,
+      transparent 2px,
+      transparent 12px
+    );
+}
+
+.content-shell {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem 6rem;
+  gap: 1.5rem;
+}
+
+.timer-card {
+  width: min(92vw, 420px);
+  border-radius: 1.25rem;
+  border: 1px solid var(--panel-border);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+  padding: 2rem 1.25rem;
+  text-align: center;
+}
+
+.mode-text {
+  margin: 0;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-size: 0.86rem;
+  color: color-mix(in oklab, var(--accent) 80%, white);
+}
+
+.time-text {
+  margin: 0.5rem 0 0.25rem;
+  font-family: "DIN Alternate", "Arial Narrow", "Arial Black", sans-serif;
+  font-size: clamp(3rem, 15vw, 5.2rem);
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.session-text {
+  margin: 0;
+  font-size: 0.95rem;
+  color: rgb(223 235 250 / 84%);
+}
+
+.timer-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.action-btn {
+  border: 1px solid rgb(191 223 255 / 24%);
+  border-radius: 999px;
+  padding: 0.62rem 1.25rem;
+  background: rgb(12 23 42 / 68%);
+  color: var(--fg);
+  cursor: pointer;
+  transition: transform 130ms ease, border-color 130ms ease;
+}
+
+.action-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgb(191 223 255 / 45%);
+}
+
+.action-btn-primary {
+  background: linear-gradient(120deg, var(--accent-strong), #65f6d2);
+  border-color: transparent;
+  color: #031117;
+  font-weight: 700;
+}
+
+.hint-text {
+  margin: 0.8rem 0 0;
+  font-size: 0.84rem;
+  color: rgb(223 235 250 / 74%);
+}
+
+.fab-wrap {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.fab-btn {
+  border: 1px solid rgb(188 220 255 / 24%);
+  background: rgb(8 18 35 / 72%);
+  color: var(--fg);
+  border-radius: 999px;
+  padding: 0.52rem 1rem;
+  cursor: pointer;
+}
+
+.panel {
+  position: fixed;
+  z-index: 3;
+  top: 1.2rem;
+  bottom: 1.2rem;
+  width: min(94vw, 360px);
+  border-radius: 1.1rem;
+  border: 1px solid rgb(198 235 255 / 23%);
+  background: rgb(6 13 23 / 88%);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 20px 55px rgb(2 8 18 / 48%);
+  padding: 1rem;
+  overflow: auto;
+}
+
+.settings-panel {
+  left: 1rem;
+}
+
+.image-panel {
+  right: 1rem;
+}
+
+.panel h2 {
+  margin: 0 0 1rem;
+  font-size: 1.02rem;
+}
+
+.panel label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.86rem;
+  margin-bottom: 0.75rem;
+  color: rgb(236 243 253 / 90%);
+}
+
+.panel input[type="number"] {
+  border: 1px solid rgb(189 225 255 / 23%);
+  border-radius: 0.65rem;
+  background: rgb(8 18 34 / 76%);
+  color: var(--fg);
+  padding: 0.56rem 0.7rem;
+}
+
+.switch-row {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 0.55rem;
+}
+
+.meta-text {
+  margin: 0 0 0.8rem;
+  font-size: 0.8rem;
+  color: rgb(219 235 251 / 80%);
+}
+
+.upload-zone {
+  border: 1px dashed rgb(177 220 255 / 40%);
+  border-radius: 0.8rem;
+  padding: 1rem;
+  text-align: center;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: rgb(233 243 253 / 90%);
+  margin-bottom: 0.9rem;
+}
+
+.upload-zone input {
+  display: none;
+}
+
+.upload-zone-active {
+  border-color: var(--accent);
+  background: rgb(27 56 88 / 34%);
+}
+
+.image-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.empty-item {
+  font-size: 0.84rem;
+  color: rgb(220 233 249 / 78%);
+  padding: 0.7rem 0;
+}
+
+.image-item {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 0.6rem;
+  align-items: center;
+  border: 1px solid rgb(170 214 255 / 22%);
+  border-radius: 0.78rem;
+  background: rgb(9 18 34 / 62%);
+  padding: 0.48rem;
+}
+
+.image-item img {
+  width: 60px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 0.46rem;
+}
+
+.image-item-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.image-item-meta button {
+  border: 1px solid rgb(255 167 167 / 30%);
+  background: rgb(94 31 31 / 25%);
+  color: #ffd3d3;
+  border-radius: 999px;
+  padding: 0.24rem 0.65rem;
+  cursor: pointer;
+}
+
+.flash-message {
+  position: fixed;
+  z-index: 5;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  background: rgb(9 17 31 / 92%);
+  color: var(--fg);
+  border: 1px solid rgb(198 229 255 / 28%);
+  border-radius: 999px;
+  padding: 0.54rem 0.9rem;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 920px) {
+  .panel {
+    top: auto;
+    bottom: 0.6rem;
+    width: min(95vw, 420px);
+    max-height: 50vh;
+  }
+
+  .settings-panel {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .image-panel {
+    right: 50%;
+    transform: translateX(50%);
+  }
+}
